@@ -6,21 +6,20 @@
 <meta name="theme-color" content="#f8f1e4">
 <title>Balayesu &amp; Sanjana | Wedding Invitation</title>
 
-<!-- WhatsApp / Link Thumbnail - CORRECT LINK -->
 <meta property="og:type" content="website">
 <meta property="og:title" content="Balayesu weds Sanjana · Wedding Invitation">
-<meta property="og:description" content="Thursday, 10 December 2026 · 10:00 AM · Sri Devalla Gangayya Kondamma Kalyanamandapam, Valluru">
+<meta property="og:description" content="Thursday, 10 December 2026 · 10:00 AM · Sri Vijaya Durga Ammavari Alayam">
 <meta property="og:url" content="https://samy1925.github.io/Bala-yesu-weds-sanjana/">
-<meta property="og:image" content="https://samy1925.github.io/Bala-yesu-weds-sanjana/cover.jpg?v=13">
-<meta property="og:image:secure_url" content="https://samy1925.github.io/Bala-yesu-weds-sanjana/cover.jpg?v=13">
+<meta property="og:image" content="https://samy1925.github.io/Bala-yesu-weds-sanjana/cover.jpg?v=17">
+<meta property="og:image:secure_url" content="https://samy1925.github.io/Bala-yesu-weds-sanjana/cover.jpg?v=17">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Balayesu and Sanjana - Christian Wedding">
+<meta property="og:image:alt" content="Balayesu and Sanjana - Wedding">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Balayesu ♥️ Sanjana | Wedding Invitation">
-<meta name="twitter:description" content="10 December 2026 | 10:00 AM | Join us to celebrate!">
-<meta name="twitter:image" content="https://samy1925.github.io/Bala-yesu-weds-sanjana/cover.jpg?v=13">
+<meta name="twitter:description" content="10 December 2026 | 10:00 AM | Sri Vijaya Durga Ammavari Alayam">
+<meta name="twitter:image" content="https://samy1925.github.io/Bala-yesu-weds-sanjana/cover.jpg?v=17">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -79,9 +78,18 @@ h2::after{content:"\2766\FE0E";display:block;font-size:18px;color:#c49b56;line-h
 @keyframes coverIn{from{opacity:0;transform:translateY(22px)}}
 .open-btn{font-size:20px;animation:coverIn 1.2s 1s ease backwards,pulse 2s 2.2s ease-in-out infinite!important}
 @keyframes pulse{50%{scale:1.07;box-shadow:0 0 24px #d9ac4c}}
+.music-btn{position:fixed;top:16px;right:16px;z-index:100;width:48px;height:48px;border-radius:50%;border:1px solid var(--gold);background:#fffaf0;box-shadow:0 5px 15px #6b4c2430;cursor:pointer;font-size:22px;display:flex;align-items:center;justify-content:center}
+.music-btn.playing{animation:spin 3s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
 </style>
 </head>
 <body>
+
+<audio id="bgMusic" loop preload="auto">
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
+<button class="music-btn" id="musicBtn" title="Music On/Off">🔇</button>
+
 <header class="cover" id="top">
   <div class="cover-card">
     <div class="cross">✝&#xFE0E;</div>
@@ -91,6 +99,7 @@ h2::after{content:"\2766\FE0E";display:block;font-size:18px;color:#c49b56;line-h
     <div class="rule"></div>
     <div class="cover-date">THURSDAY · 10 DECEMBER 2026</div>
     <button class="open-btn" id="openBtn">Open Invitation ♡</button>
+    <div class="small" style="margin-top:12px">Tap to open &amp; play music 🎵</div>
   </div>
 </header>
 <main id="invitation">
@@ -114,5 +123,50 @@ h2::after{content:"\2766\FE0E";display:block;font-size:18px;color:#c49b56;line-h
     </div>
     <div class="detail-card">
       <div class="datebox">Thursday, 10 December 2026<br>10:00 AM</div>
-      <p>Sri Devalla Gangayya Kondamma Kalyanamandapam,<br>Valluru, Andhra Pradesh</p>
-      <a class="pill" href="
+      <p><b>Sri Vijaya Durga Ammavari Alayam</b><br>శ్రీ విజయ దుర్గ అమ్మవారి ఆలయం</p>
+      <a class="pill" href="https://maps.app.goo.gl/y7LJkBU5eduyi75z5" target="_blank">📍 Open Location In Google Maps</a>
+    </div>
+  </div>
+</section>
+</main>
+<footer>
+  Made with Love & Faith<br><b>Balayesu ♥ Sanjana</b><br>#BalayesuWedsSanjana
+</footer>
+<script>
+const target = new Date("Dec 10, 2026 10:00:00").getTime();
+function update(){
+  const now = new Date().getTime();
+  const diff = target - now;
+  if(diff<0) return;
+  document.getElementById("d").innerText = Math.floor(diff/(1000*60*60*24));
+  document.getElementById("h").innerText = Math.floor((diff%(1000*60*60*24))/(1000*60*60));
+  document.getElementById("m").innerText = Math.floor((diff%(1000*60*60))/(1000*60));
+  document.getElementById("s").innerText = Math.floor((diff%(1000*60))/1000);
+}
+setInterval(update,1000); update();
+const io = new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting) e.target.classList.add('show')}),{threshold:.15});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+const music = document.getElementById('bgMusic');
+const musicBtn = document.getElementById('musicBtn');
+let isPlaying = false;
+function playMusic(){
+  music.play().then(()=>{ isPlaying = true; musicBtn.innerText = '🔊'; musicBtn.classList.add('playing'); }).catch(()=>{});
+}
+function pauseMusic(){
+  music.pause(); isPlaying = false; musicBtn.innerText = '🔇'; musicBtn.classList.remove('playing');
+}
+musicBtn.addEventListener('click', ()=>{ if(isPlaying) pauseMusic(); else playMusic(); });
+document.getElementById('openBtn').addEventListener('click',()=>{
+  document.getElementById('invitation').scrollIntoView({behavior:'smooth'});
+  playMusic();
+  for (let i = 0; i < 36; i++) {
+    const p = document.createElement('i');
+    p.className = 'shower';
+    p.style.cssText = `left:${Math.random() * 100}%;background:${['#e9a9a9', '#f3cfc4', '#e5b84f'][i % 3]};animation-delay:${Math.random() * 1.2}s`;
+    p.addEventListener('animationend', () => p.remove());
+    document.body.appendChild(p);
+  }
+});
+</script>
+</body>
+</html>
